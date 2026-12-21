@@ -40,6 +40,7 @@ export type MyIdentity = IdentityWithMessages & {
 export const isFetching = signal(false)
 export const myIdentity = signal<MyIdentity>()
 export const isSyncedToAPI = signal(false)
+export const fetchingMyIdentityError = signal<string>()
 
 const buildMyIdentity = async (
   id: Identity["id"],
@@ -126,6 +127,7 @@ export const clearMyIdentity = () => {
   clear()
   myIdentity.value = undefined
   isSyncedToAPI.value = false
+  fetchingMyIdentityError.value = undefined
 }
 
 export const identifyByPathStringified = async (
@@ -163,11 +165,21 @@ export const identifyByPathStringified = async (
 }
 
 export const fetchMyIdentity = async (id: Identity["id"], keyPair: KeyPairDisplay) => {
+  const localIdentity = myIdentity.value
+  fetchingMyIdentityError.value = undefined
   try {
     isFetching.value = true
     const response = await fetch(`${URL}identities/id/${id}`)
+    if (response.status === 404) {
+      if (myIdentity.value === localIdentity) {
+        isSyncedToAPI.value = false
+        fetchingMyIdentityError.value =
+          "Your identity was not found on the server. Your local identity is still available to publish."
+      }
+      return
+    }
     if (response.ok === false) {
-      throw new Error("Failed to fetch by id")
+      throw new Error(`Failed to fetch your identity (HTTP ${response.status})`)
     }
 
     const identity = await response.json()
@@ -183,8 +195,11 @@ export const fetchMyIdentity = async (id: Identity["id"], keyPair: KeyPairDispla
     )
     persist(myIdentity.value)
     isSyncedToAPI.value = true
-  } catch (err) {
-    console.error(err)
+  } catch (error) {
+    isSyncedToAPI.value = false
+    fetchingMyIdentityError.value =
+      error instanceof Error ? error.message : "Failed to fetch your identity"
+    console.error(error)
   } finally {
     isFetching.value = false
   }
@@ -206,6 +221,7 @@ export const publishMyIdentity = async (): Promise<boolean> => {
     )
     persist(myIdentity.value)
     isSyncedToAPI.value = true
+    fetchingMyIdentityError.value = undefined
     return true
   } else {
     return false

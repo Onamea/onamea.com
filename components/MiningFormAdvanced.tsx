@@ -1,6 +1,13 @@
 import { type FunctionComponent } from "preact"
 import { useSignal } from "@preact/signals"
-import { type CryptoName, cryptoNames, isXPub, isNameOrFingerprintedName } from "@onamea/types"
+import {
+  type CryptoName,
+  cryptoNames,
+  isXPub,
+  isNameOrFingerprintedName,
+  isMnemonicSupportedByCryptoName,
+  isXPubSupportedByCryptoName
+} from "@onamea/types"
 import { startMining } from "../lib/mining.ts"
 import ErrorDisplay from "./ErrorDisplay.tsx"
 
@@ -9,11 +16,11 @@ type Props = {
 }
 
 const canGenerateMnemonic = (cryptoName: CryptoName) => {
-  return cryptoName !== "Ed25519"
+  return isMnemonicSupportedByCryptoName(cryptoName)
 }
 
 const canMineFromXPub = (cryptoName: CryptoName) => {
-  return cryptoName !== "Ed25519"
+  return isXPubSupportedByCryptoName(cryptoName)
 }
 
 const MiningFormAdvanced: FunctionComponent<Props> = ({ name: nameProp }) => {

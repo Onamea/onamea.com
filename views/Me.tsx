@@ -1,5 +1,6 @@
 import { type FunctionComponent } from "preact"
-import { myIdentity } from "../lib/myIdentity.ts"
+import { fetchingMyIdentityError, myIdentity } from "../lib/myIdentity.ts"
+import ErrorDisplay from "../components/ErrorDisplay.tsx"
 import IdentityDisplay from "../components/IdentityDisplay.tsx"
 import IdentityUpdateForm from "../components/IdentityUpdateForm.tsx"
 import LogoutButton from "../components/LogoutButton.tsx"
@@ -16,6 +17,7 @@ const Me: FunctionComponent = () => {
         ) : (
           <>
             <LogoutButton />
+            <ErrorDisplay message={fetchingMyIdentityError.value} />
             <IdentityDisplay identity={myIdentity.value} />
             <IdentityUpdateForm identity={myIdentity.value} />
           </>

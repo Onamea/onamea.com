@@ -33,7 +33,7 @@ const PublishForm: FunctionComponent<Props> = ({
   const onSubmit = async (event: Event) => {
     event.preventDefault()
     if (myIdentity.value === undefined) {
-      const keyPair = keyPairFromPrivateKey(cryptoName, privateKeyDisplay)
+      const keyPair = await keyPairFromPrivateKey(cryptoName, privateKeyDisplay)
       const bodyValue = body.value.trim()
       await initMyIdentity(nameKey, keyPair, bodyValue !== "" ? bodyValue : undefined)
       globalThis.location.assign("/me")

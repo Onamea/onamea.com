@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
     "format": "oxfmt app.tsx vite.config.ts components views lib",
     "format:check": "oxfmt --check app.tsx vite.config.ts components views lib",
     "lint": "oxlint .",
@@ -22,9 +23,9 @@
     "wrangler": "^4.155.0"
   },
   "dependencies": {
-    "@onamea/crdt": "npm:@jsr/onamea__crdt@0.6.2",
-    "@onamea/types": "npm:@jsr/onamea__types@^0.5.3",
-    "@onamea/workers": "npm:@jsr/onamea__workers@^0.5.0",
+    "@onamea/crdt": "0.6.9",
+    "@onamea/types": "0.5.7",
+    "@onamea/workers": "0.5.1",
     "@preact/signals": "^2.11.3",
     "preact": "^10.29.8",
     "preact-router": "^4.1.2",

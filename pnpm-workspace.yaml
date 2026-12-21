@@ -1,3 +1,7 @@
 allowBuilds:
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@onamea/crdt@0.6.9'
+  - '@onamea/types@0.5.7'
+  - '@onamea/workers@0.5.1'
