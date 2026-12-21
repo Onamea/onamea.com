@@ -173,8 +173,8 @@ importers:
         specifier: 0.5.7
         version: 0.5.7
       '@onamea/workers':
-        specifier: 0.5.1
-        version: 0.5.1
+        specifier: 0.5.2
+        version: 0.5.2
       '@preact/signals':
         specifier: ^2.11.3
         version: 2.12.0(preact@10.29.8)
@@ -603,8 +603,8 @@ packages:
     resolution: {integrity: sha512-LIfw3SJ92MStgGfDBAEewI7iuyeE1MwhQeKmEZh0pi8pTOP4IDMnuc2k2VtTyXjI4pKgOm9o4LPz92rrdSq6Vw==}
     engines: {node: '>=24.7.0'}
 
-  '@onamea/workers@0.5.1':
-    resolution: {integrity: sha512-u2ugui/L0VRX0PvtAm3AQScy2M5ns7Vo/tXw8uS8I00i5pWxVbNanvbOC6wKZqupzJA+5SYw2kn7p5rm1njCag==}
+  '@onamea/workers@0.5.2':
+    resolution: {integrity: sha512-s321xNs75CTKn52kqMN8a++Qgj/INV7y263jiYr1eGdfT2sxVJLt4MiWHzhHEmG78hNqBGg+thpzwLjVKjrd2w==}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -1824,7 +1824,7 @@ snapshots:
 
   '@onamea/types@0.5.7': {}
 
-  '@onamea/workers@0.5.1':
+  '@onamea/workers@0.5.2':
     dependencies:
       '@onamea/types': 0.5.7
 

@@ -4,4 +4,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@onamea/crdt@0.6.9'
   - '@onamea/types@0.5.7'
-  - '@onamea/workers@0.5.1'
+  - '@onamea/workers@0.5.1 || 0.5.2'

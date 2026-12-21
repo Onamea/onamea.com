@@ -25,7 +25,7 @@
   "dependencies": {
     "@onamea/crdt": "0.6.9",
     "@onamea/types": "0.5.7",
-    "@onamea/workers": "0.5.1",
+    "@onamea/workers": "0.5.2",
     "@preact/signals": "^2.11.3",
     "preact": "^10.29.8",
     "preact-router": "^4.1.2",
